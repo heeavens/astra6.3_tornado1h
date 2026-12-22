@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101b20">
+<title>Аллея торнадо · Охотник за штормами</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff831c' d='M1 3h30l-5 5H5zm5 8h19l-4 5H9zm5 8h10l-6 10-1-6z'/%3E%3C/svg%3E">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<section id="home">
+ <div class="art"></div><div class="skyshine"></div><canvas id="squall"></canvas>
+ <div class="vignette"></div>
+ <div class="intro">
+  <header class="logo">
+   <div class="eyebrow">
+    <svg class="cyclone" viewBox="0 0 62 45" fill="currentColor">
+     <path d="M3 9Q29 -3 61 5L54 11C35 7 11 11 9 13Q18 15 46 12L39 17C15 21-7 17 3 9Z"/>
+     <path d="M10 19Q28 22 51 15L44 22C28 27 9 26 10 19ZM18 27Q32 29 43 23Q38 32 25 32Q19 32 18 27ZM27 34Q33 34 38 31Q34 38 25 44Q31 36 27 34Z"/>
+    </svg>
+    <span>Охотник за штормами</span>
+   </div>
+   <h1><span>Аллея</span><strong>Торнадо</strong></h1>
+  </header>
+  <nav class="menu" aria-label="Главное меню">
+   <button class="launch" data-act="career"><i data-i="play"></i><span>Начать охоту</span><i data-i="chev"></i></button>
+   <button data-act="free"><i data-i="cloud"></i>Свободный режим</button>
+   <button data-act="garage"><i data-i="garage"></i>Гараж</button>
+   <button data-act="keys"><i data-i="keys"></i>Управление</button>
+   <button data-act="settings"><i data-i="settings"></i>Настройки</button>
+  </nav>
+ </div>
+ <div id="homeTools">
+  <button class="tool" data-act="mute" title="Звук"><i data-i="sound"></i></button>
+  <button class="tool" data-act="expand" title="На весь экран"><i data-i="expand"></i></button>
+ </div>
+ <div class="location"><i data-i="pin"></i><div><b>Оклахома, США</b><small>35°28′ С. Ш. &nbsp; 97°31′ З. Д.</small></div></div>
+</section>
+<section id="hud" hidden></section>
+<div id="touch" hidden></div>
+<section id="overlay" hidden></section>
+<div id="status" role="status" hidden></div>
+<section id="loading" hidden>
+ <div class="loadIcon"><i data-i="radar"></i></div>
+ <div id="loadText">Подготовка экспедиции</div>
+ <div class="loadBar"></div>
+</section>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
+<!--LICENSES-->

@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+output/
+film/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.srt
+*.wav
+*.aiff
+*.zip
+*.log
+.env*

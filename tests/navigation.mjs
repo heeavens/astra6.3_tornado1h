@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict'
+export default async ({page,snap,wait,key})=>{
+ page.setDefaultTimeout(7500)
+ const act=async selector=>{await page.click('#overlay '+selector);await wait(250)}
+ await page.click('[data-act=free]');await page.waitForSelector('#hud:not([hidden])')
+ await key('t')
+ const first=await page.evaluate(()=>demo.game.time)
+ await key('v')
+ await page.keyboard.down('e');await wait(620);await page.keyboard.up('e')
+ assert.equal(await page.evaluate(()=>demo.game.time),first)
+ assert.ok(await page.evaluate(()=>demo.engine.cam.pos.y>13))
+ await key('f');await wait(540);await snap('freeze')
+ await key('t')
+ await key('b')
+ await act('[data-act=rate][data-val="3"]')
+ const one=await page.evaluate(()=>demo.game.time)
+ await wait(600)
+ const two=await page.evaluate(()=>demo.game.time)
+ assert.ok(two-one>1.25)
+ await act('[data-act=rate][data-val="1"]')
+ await act('[data-act=stage][data-val="0"]')
+ await snap('timestop')
+ await key('Escape')
+ for(const [dy,region] of [[-.35,'Канзас'],[.33,'Техас']]){
+  await key('m')
+  await act('[data-act=overview]');await act('[data-act=travel]')
+  const box=await page.$eval('#chart',el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})
+  await page.mouse.click(box[0]+box[2]/2+5,box[1]+box[3]*(.5+dy))
+  await wait(650)
+  await snap(region==='Канзас'?'kansas':'texas')
+  assert.equal(await page.evaluate(()=>demo.state.screen),'play')
+  assert.ok((await page.$eval('#region',el=>el.textContent)).includes(region))
+  assert.equal(await page.evaluate(()=>demo.game.p.road),0)
+ }
+ console.log('Free travel, regional terrain, live clock, and drone while time frozen OK')
+}
